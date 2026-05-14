@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brunch Santiago</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--cream:#faf6f0;--warm:#fff9f3;--terra:#c4714a;--forest:#3a5c4a;--forestl:#5a8c6a;--sand:#e8d5b7;--sandd:#d4b896;--text:#2a1f14;--muted:#7a6a58;--gold:#c9a050;--purple:#6a4a8a}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px 80px;position:relative;background:var(--warm);overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(196,113,74,.12) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 10% 80%,rgba(58,92,74,.08) 0%,transparent 50%);pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:8px;background:var(--terra);color:#fff;font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:6px 18px;border-radius:100px;margin-bottom:28px;opacity:0;animation:fadeUp .6s ease .2s forwards}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,8vw,5.5rem);line-height:1.08;max-width:800px;opacity:0;animation:fadeUp .7s ease .4s forwards}
+.hero h1 em{font-style:italic;color:var(--terra)}
+.hero-sub{font-size:1.05rem;color:var(--muted);margin-top:20px;max-width:480px;line-height:1.65;font-weight:300;opacity:0;animation:fadeUp .7s ease .6s forwards}
+.divider{display:flex;align-items:center;gap:16px;margin:36px 0 20px;opacity:0;animation:fadeUp .7s ease .8s forwards}
+.divider::before,.divider::after{content:'';flex:1;width:80px;height:1px;background:var(--sandd)}
+.divider span{font-size:1.3rem}
+.scroll-hint{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--muted);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:0;animation:fadeUp .7s ease 1.2s forwards}
+.arr{width:20px;height:20px;border-right:2px solid var(--sandd);border-bottom:2px solid var(--sandd);transform:rotate(45deg);animation:bounce 1.5s ease infinite}
+
+/* FILTER */
+.filters{position:sticky;top:0;z-index:100;background:rgba(250,246,240,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--sand);padding:14px 24px}
+.fi{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fl{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500;white-space:nowrap}
+.fb{display:flex;align-items:center;gap:6px;padding:6px 14px;border:1.5px solid var(--sandd);border-radius:100px;background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.8rem;cursor:pointer;transition:all .2s;white-space:nowrap}
+.fb:hover{border-color:var(--terra);color:var(--terra)}
+.fb.active{background:var(--terra);border-color:var(--terra);color:#fff}
+.fb.hf.active{background:var(--purple);border-color:var(--purple)}
+.fb.hf:hover{border-color:var(--purple);color:var(--purple)}
+.sw{position:relative;margin-left:auto}
+.si{padding:7px 16px 7px 36px;border:1.5px solid var(--sandd);border-radius:100px;background:transparent;font-family:'DM Sans',sans-serif;font-size:.82rem;color:var(--text);width:190px;transition:all .2s;outline:none}
+.si::placeholder{color:var(--muted)}
+.si:focus{border-color:var(--terra);width:230px}
+.sico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.85rem;pointer-events:none}
+
+/* GRID */
+.gs{max-width:1160px;margin:0 auto;padding:60px 24px 40px}
+.ey{text-align:center;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);font-weight:500;margin-bottom:12px}
+.gt{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);text-align:center;margin-bottom:12px}
+.gsub{text-align:center;color:var(--muted);font-size:.88rem;font-weight:300;margin-bottom:48px}
+.clabel{display:flex;align-items:center;gap:12px;margin:44px 0 24px}
+.clabel h3{font-family:'Playfair Display',serif;font-size:1.3rem;white-space:nowrap}
+.clabel::after{content:'';flex:1;height:1px;background:var(--sand)}
+.cb{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:100px;font-weight:500;white-space:nowrap}
+.cb.cas{background:rgba(196,113,74,.12);color:var(--terra)}
+.cb.hot{background:rgba(106,74,138,.12);color:var(--purple)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:24px}
+
+/* CARD */
+.card{background:var(--warm);border-radius:20px;overflow:hidden;border:1px solid var(--sand);transition:transform .3s,box-shadow .3s;cursor:pointer;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(42,31,20,.1)}
+.card.hidden{display:none}
+.card.hcard{border-color:rgba(106,74,138,.25)}
+.cimg{height:175px;position:relative;overflow:hidden}
+.cov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(42,31,20,.35) 100%)}
+.zone{position:absolute;top:14px;left:14px;background:rgba(250,246,240,.92);backdrop-filter:blur(6px);border-radius:100px;padding:4px 12px;font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--text)}
+.rat{position:absolute;bottom:12px;right:14px;display:flex;align-items:center;gap:5px;color:#fff;font-size:.82rem;font-weight:500}
+.star{color:var(--gold);font-size:.85rem}
+.cbody{padding:20px 22px 18px;flex:1;display:flex;flex-direction:column}
+.cname{font-family:'Playfair Display',serif;font-size:1.18rem;margin-bottom:5px}
+.cadr{font-size:.78rem;color:var(--muted);margin-bottom:10px}
+.pbadge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:linear-gradient(135deg,rgba(201,160,80,.15),rgba(201,160,80,.06));border:1px solid rgba(201,160,80,.3);border-radius:10px;margin-bottom:10px;flex-wrap:wrap}
+.pt{font-size:.8rem;font-weight:500;color:#8a6820}
+.ps{font-size:.72rem;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tag{font-size:.7rem;padding:3px 10px;border-radius:100px;background:var(--sand);color:var(--muted)}
+.tag.g{background:rgba(58,92,74,.1);color:var(--forest)}
+.tag.o{background:rgba(196,113,74,.1);color:var(--terra)}
+.tag.p{background:rgba(106,74,138,.1);color:var(--purple)}
+.cfoot{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--sand);margin-top:auto;gap:8px}
+.hours{font-size:.73rem;color:var(--muted);display:flex;align-items:center;gap:5px;flex:1}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--forestl);flex-shrink:0}
+.soc{display:flex;gap:6px;flex-shrink:0}
+.sbtn{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--sandd);background:none;display:flex;align-items:center;justify-content:center;font-size:.75rem;cursor:pointer;text-decoration:none;color:var(--muted);transition:all .2s}
+.sbtn:hover{border-color:var(--terra);color:var(--terra);background:rgba(196,113,74,.07)}
+.sbtn.hs:hover{border-color:var(--purple);color:var(--purple);background:rgba(106,74,138,.07)}
+.feat{grid-column:1/-1;flex-direction:row;max-height:250px}
+.feat .cimg{height:auto;min-width:300px;flex-shrink:0;border-radius:0}
+@media(max-width:680px){.feat{flex-direction:column;max-height:none}.feat .cimg{min-width:unset;height:185px}}
+.fbadge{font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+
+/* GIFT */
+.gift{background:linear-gradient(135deg,var(--forest) 0%,#2d4a3a 100%);color:#fff;padding:80px 24px;text-align:center}
+.gift-in{max-width:600px;margin:0 auto}
+.gico{font-size:3.5rem;margin-bottom:24px;display:block;animation:float 3s ease-in-out infinite}
+.gift h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:16px;line-height:1.2}
+.gift h2 em{font-style:italic;color:var(--gold)}
+.gift p{font-size:1rem;line-height:1.7;opacity:.85;font-weight:300}
+.env{display:inline-block;margin-top:36px;padding:16px 36px;border:2px solid rgba(255,255,255,.3);border-radius:12px;font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;color:rgba(255,255,255,.9);background:rgba(255,255,255,.06)}
+footer{text-align:center;padding:40px 24px;border-top:1px solid var(--sand);font-size:.78rem;color:var(--muted);line-height:1.8}
+
+/* MODAL */
+.mo{position:fixed;inset:0;background:rgba(42,31,20,.6);backdrop-filter:blur(6px);z-index:500;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .3s}
+.mo.open{opacity:1;pointer-events:all}
+.mdl{background:var(--warm);border-radius:24px;max-width:560px;width:100%;max-height:88vh;overflow-y:auto;padding:36px;position:relative;transform:translateY(20px);transition:transform .3s}
+.mo.open .mdl{transform:translateY(0)}
+.mcl{position:absolute;top:20px;right:20px;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--sandd);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--muted);transition:all .2s}
+.mcl:hover{background:var(--sand)}
+.mdl h2{font-family:'Playfair Display',serif;font-size:1.55rem;margin-bottom:4px}
+.mmeta{font-size:.8rem;color:var(--muted);margin-bottom:16px}
+.msec{margin-bottom:18px}
+.mst{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;margin-bottom:8px}
+.mrev{font-size:.85rem;color:var(--muted);line-height:1.65;font-style:italic;padding:14px 18px;background:var(--sand);border-radius:12px}
+.mpbox{padding:16px 20px;background:linear-gradient(135deg,rgba(201,160,80,.12),rgba(201,160,80,.05));border:1px solid rgba(201,160,80,.3);border-radius:14px;margin-bottom:16px}
+.mptit{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#8a6820;font-weight:500;margin-bottom:8px}
+.mprow{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:4px}
+.mprow .pc{color:var(--muted)}
+.mprow .pv{font-weight:500}
+.mhg{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.8rem;color:var(--muted)}
+.msr{display:flex;gap:10px;flex-wrap:wrap}
+.msl{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:100px;border:1.5px solid var(--sandd);font-size:.8rem;font-weight:500;color:var(--text);text-decoration:none;transition:all .2s}
+.msl:hover{border-color:var(--terra);color:var(--terra)}
+.mcta{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:12px 24px;background:var(--terra);color:#fff;border-radius:100px;font-size:.85rem;font-weight:500;text-decoration:none;transition:background .2s}
+.mcta:hover{background:#a85c3a}
+.mcta.h{background:var(--purple)}
+.mcta.h:hover{background:#5a3a7a}
+.empty{text-align:center;padding:60px 24px;color:var(--muted);display:none}
+.empty span{font-size:3rem;display:block;margin-bottom:12px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes bounce{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(5px)}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="badge">🥂 Santiago · Guía de Brunch</div>
+  <h1>Las mañanas más <em>lindas</em> de la ciudad</h1>
+  <p class="hero-sub">Desde cafés de barrio hasta hoteles de lujo — los mejores brunchs de Santiago en un solo lugar.</p>
+  <div class="divider"><span>✦</span></div>
+  <div class="scroll-hint"><span>explorar</span><div class="arr"></div></div>
+</section>
+
+<div class="filters">
+  <div class="fi">
+    <span class="fl">Filtrar:</span>
+    <button class="fb active" data-filter="all">Todos</button>
+    <button class="fb" data-filter="providencia">Providencia</button>
+    <button class="fb" data-filter="vitacura">Vitacura</button>
+    <button class="fb" data-filter="las-condes">Las Condes</button>
+    <button class="fb" data-filter="barrio">Barrio Italia / Lastarria</button>
+    <button class="fb hf" data-filter="hotel">🏨 Hoteles</button>
+    <div class="sw"><span class="sico">🔍</span><input type="text" class="si" placeholder="Buscar lugar..." id="searchInput"></div>
+  </div>
+</div>
+
+<section class="gs">
+  <p class="ey">Selección curada · Santiago</p>
+  <h2 class="gt">Donde ir a brunchear</h2>
+  <p class="gsub">Precios referenciales · Confirma disponibilidad antes de ir · ¡Muchos requieren reserva!</p>
+
+  <div class="clabel" id="casual-label">
+    <h3>Cafés &amp; Restaurantes</h3>
+    <span class="cb cas">Ambiente relajado</span>
+  </div>
+
+  <div class="grid" id="cardsGrid">
+
+    <!-- BREKKIE PROVIDENCIA (featured) -->
+    <div class="card feat" data-zone="providencia" data-type="casual" data-name="brekkie providencia" onclick="openModal('brekkie')">
+      <div class="cimg"><div style="width:100%;height:100%;background:linear-gradient(135deg,#c4714a,#e8956a,#c9a050);display:flex;align-items:center;justify-content:center;font-size:5rem">🍳</div><div class="cov"></div><span class="zone">Providencia</span><div class="rat"><span class="star">★</span>4.8 · 1030</div></div>
+      <div class="cbody">
+        <div class="fbadge">✦ Favorito de la ciudad</div>
+        <div class="cname">Brekkie Providencia</div>
+        <div class="cadr">📍 República de Cuba 1720</div>
+        <p style="font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:12px">Menú innovador con influencias de distintas cocinas, leche de almendras casera, smoothies 100% naturales. Porciones enormes y café de especialidad. Pet friendly en pleno barrio Pocuro.</p>
+        <div class="tags"><span class="tag o">Brunch completo</span><span class="tag g">Vegano</span><span class="tag">Café especial</span><span class="tag">Pet friendly</span></div>
+        <div class="cfoot"><div class="hours"><div class="dot"></div>Lun–Dom 9:00–20:30</div><div class="soc"><a class="sbtn" href="https://instagram.com/brekkie.cl" target="_blank" title="@brekkie.cl">📸</a></div></div>
+      </div>
+    </div>
+
+    <!-- NOLIA -->
+    <div class="card" data-zone="vitacura" data-type="casual" data-name="nolia brunch bar" onclick="openModal('nolia')">
+      <div class="cimg"><div style="width:100%;height:100%;background:linear-gradient(135deg,#3a5c4a,#5a8c6a,#c4714a);display:flex;align-items:center;justify-content:center;font-size:4rem">🥗</div><div class="cov"></div><span class="zone">Vitacura</span><div class="rat"><span class="star">★</span>4.8 · 2090</div></div>
+      <div class="cbody"><div class="cname">Nolia Brunch Bar</div><div class="cadr">📍 Nilo Azul 1737, Vitacura</div><div class="tags"><span class="tag o">Jardín & terraza</span><span class="tag g">Menú infantil</span><span class="tag">Área de juegos</span></div><div class="cfoot"><div class="hours"><div class="dot"></div>Lun 8–16 · Mar–Dom hasta 20:30</div><div class="soc"><a class="sbtn" href="https://instagram.com/nolia_cl" target="_blank">📸</a></div></div></div>
+    </div>
+
+    <!-- MALA MÍA -->
+    <div class="card" data-zone="barrio" data-type="casual" data-name="mala mia restaurante barrio italia" onclick="openModal('malamia')">
+      <div class="cimg"><div style="width:100%;height:100%;background:linear-gradient(135deg,#c9a050,#e8d5b7,#c4714a);display:flex;align-items:center;justify-content:center;font-size:4rem">🥑</div><div class="cov"></div><span class="zone">Barrio Italia</span><div class="rat"><span class="star">★</span>4.7 · 892</div></div>
+      <div class="cbody"><div class="cname">Mala Mía</div><div class="cadr">📍 Av. Italia 825, Providencia</div><div class="tags"><span class="tag g">Plant-based</span><span class="tag o">Terraza jardín</span><span class="tag">Cócteles</span></div><div class="cfoot"><div class="hours"><div class="dot"></div>Lun–Mié 9–16:30 · Jue–Dom hasta 22:30</div><div class="soc"><a class="sbtn" href="https://instagram.com/malamia.rest" target="_blank">📸</a></div></div></div>
+    </div>
+
+    <!-- CHILEAN BRUNCH -->
+    <div class="card" data-zone="barrio" data-type="casual" data-name="chilean brunch recoleta bellavista" onclick="openModal('chileanbrunch')">
+      <div class="cimg"><div style="width:100%;height:100%;background:linear-gradient(135deg,#d4513a,#c4714a,#3a5c4a);display:flex;align-items:center;justify-content:center;font-size:4rem">🫔</div><div class="cov"></div><span class="zone">Bellavista</span><div class="rat"><span class="star">★</span>4.8 · 930</div></div>
+      <div class="cbody"><div class="cname">Chilean Brunch</div><div class="cadr">📍 Ernesto Pinto Lagarrigue 191</div><div class="tags"><span class="tag o">100% chileno</span><span class="tag g">Keto · Vegan</span><span class="tag">Juego de mesa</span></div><div class="cfoot"><div class="hours"><div class="dot"></div>Lun–Mié, Vie–Dom 9–17 (jue cerrado)</div><div class="soc"><a class="sbtn" href="https://instagram.com/chileanbrunch" target="_blank">📸</a></div></div></div>
+    </div>
+
+    <!-- WONDERLAND -->
+    <div class="card" data-zone="barrio" data-type="casual" data-name="wonderland cafe lastarria" onclick="openModal('wonderland')">
+      <div class="cimg"><div style="width:100%;height:100%;background:linear-gradient(135deg,#7a4a8a,#c4714a,#e8956a);display:flex;align-items:center;justify-content:center;font-size:4rem">🍄</div><div class="cov"></div><span class="zone">Lastarria</span><div class="rat"><span class="star">★</span>4.5 · 6676</div></div>
+      <div class="cbody"><div class="cname">Wonderland Café</div><div class="cadr">📍 Rosal 361, Lastarria</div><div class="tags"><span class="tag o">269K seguidores IG</span><span class="tag">Instagrameable</span><span class="tag g">Vegano</span></div><div class="cfoot"><div class="hours"><div class="dot"></div>Lun–Dom 9:00–22:00</div><div class="soc"><a class="sbtn" href="https://instagram.com/wonderlandcafechile" target="_blank">📸</a></div></div></div>
+    </div>
+
+    <!-- GREEN ROASTERS -->
+    <div class="card" data-zone="providencia" data-type="casual" data-name="original green roasters providencia" onclick="openModal('greenroasters')">
+      <div class="cimg"><div style="width:100%;height:100%;background:linear-gradient(135deg,#2d4a2d,#5a8c4a,#c9a050);display:flex;align-items:center;justify-content:center;font-size:4rem">☕</div><div class="cov"></div><span class="zone">Providencia</span><div class="rat"><span class="star">★</span>4.6 · 1336</div></div>
+      <div class="cbody"><div class="cname">Original Green Roasters</div><div class="cadr">📍 Rancagua 040, Providencia</div><div class="tags"><span class="tag o">Café de especialidad</span><span class="tag">French Toast ✨</span><span class="tag g">Solar powered</span></div><div class="cfoot"><div class="hours"><div class="dot"></div>Lun–Vie 8:30–16:30 · Sáb–Dom 9–16:30</div><div class="soc"><a class="sbtn" href="https://instagram.com/ogrcafe" target="_blank">📸</a></div></div></div>
+    </div>
+
+    <!-- BREKKIE LAS CONDES -->
+    <div class="card" data-zone="las-condes" data-type="casual" data-name="brekkie las condes carmencita" onclick="openModal('brekkielc')">
+      <div class="cimg"><div style="width:100%;height:100%;background:linear-gradient(135deg,#c4714a,#c9a050,#e8d5b7);display:flex;align-items:center;justify-content:center;font-size:4rem">🥞</div><div class="cov"></div><span class="zone">Las Condes</span><div class="rat"><span class="star">★</span>4.7 · 444</div></div>
+      <div class="cbody"><div class="cname">Brekkie Las Condes</div><div class="cadr">📍 Carmencita 106, Las Condes</div><div class="tags"><span class="tag o">Leche almendras casera</span><span class="tag g">Smoothies naturales</span><span class="tag">Café especial</span></div><div class="cfoot"><div class="hours"><div class="dot"></div>Lun–Vie 9–20:30 · Sáb–Dom hasta 19:00</div><div class="soc"><a class="sbtn" href="https://instagram.com/brekkie.cl" target="_blank">📸</a></div></div></div>
+    </div>
+
+    <!-- RECREO -->
+    <div class="card" data-zone="vitacura" data-type="casual" data-name="recreo con hambre vitacura" onclick="openModal('recreo')">
+      <div class="cimg"><div style="width:100%;height:100%;background:linear-gradient(135deg,#5a3a2a,#c4714a,#e8d5b7);display:flex;align-items:center;justify-content:center;font-size:4rem">🥐</div><div class="cov"></div><span class="zone">Vitacura</span><div class="rat"><span class="star">★</span>4.6 · 407</div></div>
+      <div class="cbody"><div class="cname">Recreo con Hambre</div><div class="cadr">📍 Nicolás Gogol 1656, Vitacura</div><div class="tags"><span class="tag o">Todo artesanal</span><span class="tag">Pastelería propia</span><span class="tag g">Reserva recomendada</span></div><div class="cfoot"><div class="hours"><div class="dot"></div>Lun–Sáb 9–20 · Dom 9:30–15:00</div><div class="soc"><a class="sbtn" href="https://instagram.com/recreoconhambre.cl" target="_blank">📸</a></div></div></div>
+    </div>
+
+    <!-- TEARAPY -->
+    <div class="card" data-zone="vitacura" data-type="casual" data-name="tearapy house vitacura" onclick="openModal('tearapy')">
+      <div class="cimg"><div style="width:100%;height:100%;background:linear-gradient(135deg,#4a6a6a,#7aaca0,#e8d5b7);display:flex;align-items:center;justify-content:center;font-size:4rem">🫖</div><div class="cov"></div><span class="zone">Vitacura</span><div class="rat"><span class="star">★</span>4.3 · 354</div></div>
+      <div class="cbody"><div class="cname">Tearapy House</div><div class="cadr">📍 Av. Luis Pasteur 5337, Vitacura</div><div class="tags"><span class="tag o">Experiencia de té</span><span class="tag">Brunch completo</span><span class="tag g">Espacioso</span></div><div class="cfoot"><div class="hours"><div class="dot"></div>Lun–Vie 8:30–20 · Sáb–Dom 9:30–21</div><div class="soc"><a class="sbtn" href="https://instagram.com/tearapyhouse" target="_blank">📸</a></div></div></div>
+    </div>
+
+    <!-- ── HOTELES ── injected by JS -->
+
+    <!-- W SANTIAGO -->
+    <div class="card hcard" data-zone="las-condes" data-type="hotel" data-name="w santiago noso brunch hotel" onclick="openModal('wsantiago')">
+      <div class="cimg"><div style="width:100%;height:100%;background:linear-gradient(135deg,#1a1a2e,#6a4a8a,#c9a050);display:flex;align-items:center;justify-content:center;font-size:4rem">🥂</div><div class="cov"></div><span class="zone" style="background:rgba(106,74,138,.9);color:#fff">🏨 Las Condes</span><div class="rat"><span class="star">★</span>4.6 · 7128</div></div>
+      <div class="cbody">
+        <div class="cname">W Santiago — The Brunch</div>
+        <div class="cadr">📍 Isidora Goyenechea 3000 · Restaurante NoSo, Piso 4</div>
+        <div class="pbadge"><span class="pt">$29.900 adultos</span><span class="ps">· $15.900 niños (6–12 años)</span></div>
+        <div class="tags"><span class="tag p">Buffet + carta</span><span class="tag">Espumante incluido</span><span class="tag o">DJ en vivo</span></div>
+        <div class="cfoot"><div class="hours"><div class="dot" style="background:var(--purple)"></div>Dom 10:00–14:00</div><div class="soc"><a class="sbtn hs" href="https://instagram.com/wsantiago" target="_blank">📸</a></div></div>
+      </div>
+    </div>
+
+    <!-- RITZ CARLTON -->
+    <div class="card hcard" data-zone="las-condes" data-type="hotel" data-name="ritz carlton estro brunch hotel domingo" onclick="openModal('ritz')">
+      <div class="cimg"><div style="width:100%;height:100%;background:linear-gradient(135deg,#2a1a0a,#c9a050,#e8d5b7);display:flex;align-items:center;justify-content:center;font-size:4rem">🍾</div><div class="cov"></div><span class="zone" style="background:rgba(106,74,138,.9);color:#fff">🏨 Las Condes</span><div class="rat"><span class="star">★</span>4.6 · 3510</div></div>
+      <div class="cbody">
+        <div class="cname">The Ritz-Carlton — Estró</div>
+        <div class="cadr">📍 El Alcalde 15, Las Condes</div>
+        <div class="pbadge"><span class="pt">~$49.000–$85.000*</span><span class="ps">· varía según fecha</span></div>
+        <div class="tags"><span class="tag p">Buffet premium</span><span class="tag">Viña invitada</span><span class="tag o">Bar abierto</span></div>
+        <div class="cfoot"><div class="hours"><div class="dot" style="background:var(--purple)"></div>Dom 13:00–16:00</div><div class="soc"><a class="sbtn hs" href="https://instagram.com/estrosantiago" target="_blank">📸</a><a class="sbtn hs" href="https://instagram.com/ritzcarltonsantiago" target="_blank">🏨</a></div></div>
+      </div>
+    </div>
+
+    <!-- THE SINGULAR -->
+    <div class="card hcard" data-zone="barrio" data-type="hotel" data-name="the singular santiago lastarria hotel brunch" onclick="openModal('singular')">
+      <div class="cimg"><div style="width:100%;height:100%;background:linear-gradient(135deg,#3a2a1a,#7a5a4a,#c4714a);display:flex;align-items:center;justify-content:center;font-size:4rem">🥐</div><div class="cov"></div><span class="zone" style="background:rgba(106,74,138,.9);color:#fff">🏨 Lastarria</span><div class="rat"><span class="star">★</span>4.7 · 2109</div></div>
+      <div class="cbody">
+        <div class="cname">The Singular Santiago</div>
+        <div class="cadr">📍 Merced 294, Barrio Lastarria</div>
+        <div class="pbadge"><span class="pt">À la carte</span><span class="ps">· incluido para huéspedes</span></div>
+        <div class="tags"><span class="tag p">Rooftop bar</span><span class="tag">Desayuno à la carte</span><span class="tag o">Barrio Lastarria</span></div>
+        <div class="cfoot"><div class="hours"><div class="dot" style="background:var(--purple)"></div>Todos los días desde 7:00</div><div class="soc"><a class="sbtn hs" href="https://instagram.com/thesingularsantiago" target="_blank">📸</a></div></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="empty" id="emptyState"><span>🔍</span><p>No se encontraron lugares con ese filtro.</p></div>
+</section>
+
+<section class="gift">
+  <div class="gift-in">
+    <span class="gico">🎁</span>
+    <h2>Un regalo para <em>vivir</em>, no para guardar</h2>
+    <p>Porque los mejores regalos son momentos. Esta guía es tuya para explorar, con la libertad de elegir dónde quieres que empiece tu próxima mañana perfecta.</p>
+    <div class="env">✦ &nbsp; Con cariño, para ti &nbsp; ✦</div>
+  </div>
+</section>
+
+<footer>
+  <p>Brunch Santiago · Guía curada con ❤️</p>
+  <p style="margin-top:6px">Los precios son referenciales y pueden variar · Siempre confirma antes de ir</p>
+</footer>
+
+<div class="mo" id="mo" onclick="closeOut(event)">
+  <div class="mdl" id="mdl">
+    <button class="mcl" onclick="close_()">✕</button>
+    <div id="mbody"></div>
+  </div>
+</div>
+
+<script>
+const D = {
+  brekkie:{name:"Brekkie Providencia",addr:"República de Cuba 1720, Providencia",rating:"4.8",rev:"1030",phone:null,hours:["Lun–Dom: 9:00–20:30"],review:'"Uno de los mejores lugares de brunch del mundo — porciones enormes, café de calidad, menú creativo. Leche de almendras casera y smoothies 100% naturales. Pet friendly en pleno barrio Pocuro, ideal para caminar después."',price:null,tags:["Brunch completo","Opciones veganas","Café especial","Pet friendly"],social:[{i:"📸",l:"@brekkie.cl",u:"https://instagram.com/brekkie.cl"}],maps:"https://maps.google.com/?q=Brekkie+República+de+Cuba+1720+Santiago",isH:false},
+  nolia:{name:"Nolia Brunch Bar",addr:"Nilo Azul 1737, Vitacura",rating:"4.8",rev:"2090",phone:"+56 9 8796 9939",hours:["Lun: 8:00–16:00","Mar–Mié: 8:00–20:00","Jue–Vie: 8:00–20:30","Sáb: 9:00–20:30","Dom: 9:00–16:00"],review:'"Interior y exterior hermosos. El risotto es delicioso y el servicio muy bueno. Tienen área de juegos para niños, lo que lo convierte en el lugar ideal para ir en familia o con amigas el fin de semana."',price:null,tags:["Jardín & terraza","Área de juegos niños","Menú infantil","Cócteles"],social:[{i:"📸",l:"@nolia_cl",u:"https://instagram.com/nolia_cl"}],maps:"https://maps.google.com/?q=Nolia+Brunch+Bar+Vitacura+Santiago",isH:false},
+  malamia:{name:"Mala Mía",addr:"Av. Italia 825, Barrio Italia, Providencia",rating:"4.7",rev:"892",phone:"+56 9 2371 0011",hours:["Lun–Mié: 9:00–16:30","Jue–Vie: 9:00–22:30","Sáb: 9:00–22:30","Dom: 9:00–20:30"],review:'"El ambiente es muy chill y acogedor. El brunch Montana plant-based fue perfecto para empezar el día. Los cócteles son muy buenos. Ideal para brunch largo de domingo en el jardín."',price:null,tags:["Plant-based","Terraza jardín","Cócteles","Opciones veganas"],social:[{i:"📸",l:"@malamia.rest",u:"https://instagram.com/malamia.rest"}],maps:"https://maps.google.com/?q=Mala+Mia+Av+Italia+825+Santiago",isH:false},
+  chileanbrunch:{name:"Chilean Brunch",addr:"Ernesto Pinto Lagarrigue 191, Bellavista",rating:"4.8",rev:"930",phone:"+56 9 6140 3385",hours:["Lun–Mié, Vie–Dom: 9:00–17:00","Jueves: Cerrado"],review:'"Una experiencia única para conocer el desayuno chileno auténtico: pan amasado, pebre, huevos con cochayuyo. Tienen juego de mesa en cada mesa para entretenerte mientras esperas. Opciones keto, veganas y sin gluten."',price:null,tags:["100% chileno","Opciones keto","Vegano","Patio interior","Bellavista"],social:[{i:"📸",l:"@chileanbrunch",u:"https://instagram.com/chileanbrunch"}],maps:"https://maps.google.com/?q=Chilean+Brunch+Pinto+Lagarrigue+191+Recoleta",isH:false},
+  wonderland:{name:"Wonderland Café",addr:"Rosal 361, Barrio Lastarria",rating:"4.5",rev:"6676",phone:"+56 9 4472 3229",hours:["Lun–Dom: 9:00–22:00"],review:'"El lugar más fotogénico de Santiago con 269K seguidores en Instagram. Múltiples salas temáticas de Alicia en el País de las Maravillas. Sus waffles con fried chicken son legendarios. Ve temprano los fines de semana si quieres mesa."',price:null,tags:["Temático ✨","269K en Instagram","Opciones veganas","Lastarria"],social:[{i:"📸",l:"@wonderlandcafechile",u:"https://instagram.com/wonderlandcafechile"}],maps:"https://maps.google.com/?q=Wonderland+Cafe+Rosal+361+Santiago",isH:false},
+  greenroasters:{name:"Original Green Roasters",addr:"Rancagua 040, Providencia",rating:"4.6",rev:"1336",phone:"+56 9 5636 5004",hours:["Lun–Vie: 8:30–16:30","Sáb–Dom: 9:00–16:30"],review:'"Con un bocado de su French toast mágico y el sabor del capuchino en la boca encontrarás el verdadero significado de la felicidad. Tuestan su propio café en el local usando energía solar. Uno de los mejores desayunos de Providencia."',price:null,tags:["Café de especialidad","French Toast ✨","Eggs Benedict","Solar powered"],social:[{i:"📸",l:"@ogrcafe",u:"https://instagram.com/ogrcafe"}],maps:"https://maps.google.com/?q=Original+Green+Roasters+Rancagua+040+Santiago",isH:false},
+  brekkielc:{name:"Brekkie Las Condes",addr:"Carmencita 106, Las Condes",rating:"4.7",rev:"444",phone:null,hours:["Lun–Vie: 9:00–20:30","Sáb–Dom: 9:00–19:00"],review:'"Uno de los mejores cafés del norte de Santiago. El espresso de naranja tiene jugo real, no artificial. El sandwich con kimchi sobre pan artesanal es increíble. El personal parece disfrutar su trabajo, lo que hace el ambiente aún mejor."',price:null,tags:["Leche almendras casera","Smoothies naturales","Café especial","Sandwiches creativos"],social:[{i:"📸",l:"@brekkie.cl",u:"https://instagram.com/brekkie.cl"}],maps:"https://maps.google.com/?q=Brekkie+Carmencita+106+Las+Condes+Santiago",isH:false},
+  recreo:{name:"Recreo con Hambre",addr:"Nicolás Gogol 1656, Vitacura",rating:"4.6",rev:"407",phone:"+56 9 5707 0558",hours:["Lun–Sáb: 9:00–20:00","Dom: 9:30–15:00"],review:'"Opciones originales y productos de primera calidad. Todo artesanal: del pan a la pastelería. Pequeño y se llena rápido los fines de semana — conviene reservar. Vale completamente la pena esperar."',price:null,tags:["Todo artesanal","Pastelería propia","Reserva recomendada","Vitacura"],social:[{i:"📸",l:"@recreoconhambre.cl",u:"https://instagram.com/recreoconhambre.cl"}],maps:"https://maps.google.com/?q=Recreo+con+Hambre+Nicolas+Gogol+1656+Vitacura",isH:false},
+  tearapy:{name:"Tearapy House",addr:"Av. Luis Pasteur 5337, Vitacura",rating:"4.3",rev:"354",phone:"+56 9 3949 0700",hours:["Lun–Vie: 8:30–20:00","Sáb–Dom: 9:30–21:00"],review:'"El té viene con hojas sueltas y un reloj de arena para elegir la intensidad (suave, media o fuerte). Los brunchs son deliciosos con porciones generosas. Espacioso, con enchufes disponibles. Perfecto para una tarde larga."',price:null,tags:["Experiencia de té","Brunch completo","Espacioso","Enchufes disponibles"],social:[{i:"📸",l:"@tearapyhouse",u:"https://instagram.com/tearapyhouse"}],maps:"https://maps.google.com/?q=Tearapy+House+Luis+Pasteur+5337+Vitacura",isH:false},
+  wsantiago:{name:"W Santiago — The Brunch (NoSo)",addr:"Isidora Goyenechea 3000, Las Condes · Piso 4",rating:"4.6",rev:"7128",phone:"+56 2 2770 0082",hours:["Domingo: 10:00–14:00","(Night Brunch viernes: 19:00–23:00)"],review:'"Buffet completo con múltiples versiones de huevos benedictinos (clásico, Texas con bacon y cheddar holandés, francés con champiñones), barra de postres, soda bar y DJ en vivo. Espumante, jugos y bebidas sin alcohol incluidos."',price:{a:"$29.900",n:"$15.900 (6–12 años)",nota:"Incluye espumante, jugos y bebidas sin alcohol. Cócteles como mimosa o michelada se cobran aparte. Reservas: +56 2 2770 0082"},tags:["Buffet completo","Espumante incluido","DJ en vivo","Huevos benedictinos","Night Brunch (viernes)"],social:[{i:"📸",l:"@wsantiago",u:"https://instagram.com/wsantiago"}],maps:"https://maps.google.com/?q=W+Santiago+Isidora+Goyenechea+3000",isH:true},
+  ritz:{name:"The Ritz-Carlton — Estró",addr:"El Alcalde 15, Las Condes",rating:"4.6",rev:"3510",phone:"+56 2 2470 8585",hours:["Domingo: 13:00–16:00","Reservas: restaurant.reservations@ritzcarlton.com"],review:'"Buffet con cortes de carne, mariscos frescos, barra de ensaladas y exquisitos postres de pastelería propia. Cada domingo una viña invitada diferente. Bar abierto con vinos, espumantes, spritz y pisco sour. Nueva Cocina Chilena con ingredientes locales."',price:{a:"~$49.000–$85.000*",n:"~$22.000–$35.000 (6–12 años)",nota:"*El precio varía según fecha. Ediciones especiales (Día de la Madre, Año Nuevo) son más altas. Consultar precio actual antes de ir."},tags:["Buffet premium","Viña invitada semanal","Bar abierto","Nueva Cocina Chilena","Best of Best TripAdvisor 2025"],social:[{i:"📸",l:"@estrosantiago",u:"https://instagram.com/estrosantiago"},{i:"🏨",l:"@ritzcarltonsantiago",u:"https://instagram.com/ritzcarltonsantiago"}],maps:"https://maps.google.com/?q=The+Ritz-Carlton+Santiago+El+Alcalde+15",isH:true},
+  singular:{name:"The Singular Santiago",addr:"Merced 294, Barrio Lastarria",rating:"4.7",rev:"2109",phone:"+56 2 2306 8800",hours:["Todos los días desde 7:00","Desayuno aprox. hasta 11:00"],review:'"Desayuno à la carte servido todos los días, destacado por su frescura y calidad. El rooftop bar es espectacular para terminar el brunch con una copa y vista panorámica. Ubicación perfecta en pleno corazón de Lastarria."',price:{a:"À la carte (varía por plato)",n:"Menú infantil disponible",nota:"El desayuno está incluido para huéspedes del hotel. Para visita externa, consultar disponibilidad y reservas al +56 2 2306 8800."},tags:["Desayuno à la carte","Rooftop bar","Barrio Lastarria","Hotel boutique de lujo"],social:[{i:"📸",l:"@thesingularsantiago",u:"https://instagram.com/thesingularsantiago"}],maps:"https://maps.google.com/?q=The+Singular+Santiago+Merced+294",isH:true}
+};
+
+// inject hotel divider
+(function(){
+  const g=document.getElementById('cardsGrid');
+  const w=g.querySelector('[data-name*="w santiago"]');
+  if(w){const d=document.createElement('div');d.id='hl';d.style.cssText='grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:24px 0 0';d.innerHTML='<h3 style="font-family:Playfair Display,serif;font-size:1.3rem;white-space:nowrap">Brunchs de Hotel</h3><span style="font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:100px;font-weight:500;background:rgba(106,74,138,.12);color:var(--purple);white-space:nowrap">Experiencia premium</span><span style="flex:1;height:1px;background:var(--sand);display:block"></span>';g.insertBefore(d,w);}
+})();
+
+function openModal(id){
+  const r=D[id];if(!r)return;
+  const ac=r.isH?'var(--purple)':'var(--terra)';
+  const pb=r.price?`<div class="mpbox"><div class="mptit">💰 Precios</div><div class="mprow"><span class="pc">Adulto</span><span class="pv">${r.price.a}</span></div>${r.price.n?`<div class="mprow"><span class="pc">Niños</span><span class="pv">${r.price.n}</span></div>`:''}<div style="margin-top:8px;font-size:.75rem;color:var(--muted);font-style:italic">${r.price.nota}</div></div>`:'';
+  document.getElementById('mbody').innerHTML=`
+    <h2>${r.name}</h2>
+    <div class="mmeta">📍 ${r.addr} &nbsp;·&nbsp; <span class="star">★</span> ${r.rating} (${r.rev} reseñas)</div>
+    ${pb}
+    <div class="msec"><div class="mst" style="color:${ac}">Qué dicen</div><div class="mrev">${r.review}</div></div>
+    <div class="msec"><div class="mst" style="color:${ac}">Características</div><div class="tags" style="margin-top:0">${r.tags.map(t=>`<span class="tag ${r.isH?'p':'o'}">${t}</span>`).join('')}</div></div>
+    <div class="msec"><div class="mst" style="color:${ac}">Horario</div><div class="mhg">${r.hours.map(h=>`<div>${h}</div>`).join('')}</div></div>
+    ${r.phone?`<div class="msec"><div style="font-size:.85rem;color:var(--forest);font-weight:500">📞 ${r.phone}</div></div>`:''}
+    ${r.social&&r.social.length?`<div class="msec"><div class="mst" style="color:${ac}">Redes sociales</div><div class="msr">${r.social.map(s=>`<a class="msl" href="${s.u}" target="_blank">${s.i} ${s.l}</a>`).join('')}</div></div>`:''}
+    <a href="${r.maps}" target="_blank" class="mcta ${r.isH?'h':''}">📍 Ver en Google Maps</a>`;
+  document.getElementById('mo').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function close_(){document.getElementById('mo').classList.remove('open');document.body.style.overflow='';}
+function closeOut(e){if(e.target===document.getElementById('mo'))close_();}
+
+document.querySelectorAll('.fb').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.fb').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');filter();
+}));
+document.getElementById('searchInput').addEventListener('input',filter);
+
+function filter(){
+  const z=document.querySelector('.fb.active').dataset.filter;
+  const s=document.getElementById('searchInput').value.toLowerCase().trim();
+  let vis=0;
+  document.querySelectorAll('.card').forEach(c=>{
+    const mz=z==='all'||c.dataset.zone===z||(z==='hotel'&&c.dataset.type==='hotel');
+    const ms=!s||c.dataset.name.includes(s);
+    if(mz&&ms){c.classList.remove('hidden');vis++;}else{c.classList.add('hidden');}
+  });
+  const cl=document.getElementById('casual-label'),hl=document.getElementById('hl');
+  if(cl)cl.style.display=document.querySelectorAll('.card[data-type="casual"]:not(.hidden)').length?'':'none';
+  if(hl)hl.style.display=document.querySelectorAll('.card[data-type="hotel"]:not(.hidden)').length?'':'none';
+  document.getElementById('emptyState').style.display=vis===0?'block':'none';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close_();});
+</script>
+</body>
+</html>
